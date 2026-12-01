@@ -1,38 +1,110 @@
 # Library Management API
 
-A REST API built using Node.js and Express.js to manage books, library members, and borrowing records.
+A RESTful Library Management API built using **Node.js, Express.js, MongoDB and Mongoose**.
 
-## Technologies
+## Features
+
+- Add and retrieve books
+- Register and retrieve members
+- Borrow books
+- Return borrowed books
+- Track available book copies
+- Maintain borrowing records
+- MongoDB database integration using Mongoose
+
+## Tech Stack
+
 - Node.js
 - Express.js
+- MongoDB Atlas
+- Mongoose
 - JavaScript
-- Postman
+
+## Project Structure
+
+```text
+library_management/
+├── database/
+│   └── dbConfig.js
+├── controllers/
+│   ├── bookController.js
+│   ├── memberController.js
+│   └── borrowController.js
+├── models/
+│   ├── Book.js
+│   ├── Member.js
+│   └── BorrowRecord.js
+├── routes/
+│   ├── bookRoutes.js
+│   ├── memberRoutes.js
+│   └── borrowRoutes.js
+├── .env
+├── .gitignore
+├── index.js
+└── package.json
+```
 
 ## Installation
 
+1. Clone the repository:
+
 ```bash
-npm install
-npm run dev
+git clone YOUR_REPOSITORY_URL
 ```
 
-Server runs at `http://localhost:3000`.
+2. Navigate to the project directory:
+
+```bash
+cd library_management
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Create a `.env` file:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+PORT=3000
+```
+
+5. Start the development server:
+
+```bash
+npm run dev
+```
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/library/books` | Add a book |
-| GET | `/api/library/books` | Get all books |
-| POST | `/api/library/members` | Register a member |
-| GET | `/api/library/members` | Get all members |
-| POST | `/api/library/borrow/:bookId` | Borrow a book |
-| PUT | `/api/library/return/:borrowId` | Return a book |
-| GET | `/api/library/borrowed` | Get all borrowing records |
+| POST | `/api/books` | Add a book |
+| GET | `/api/books` | Retrieve all books |
+| POST | `/api/members` | Register a member |
+| GET | `/api/members` | Retrieve all members |
+| POST | `/api/borrow/:bookId` | Borrow a book |
+| PUT | `/api/borrow/:borrowId/return` | Return a book |
+| GET | `/api/borrow` | Retrieve borrowing records |
 
-## Data Storage
+## Database
 
-All data is stored in local JavaScript arrays. No database is used. Data resets when the server restarts.
+MongoDB Atlas is used for persistent data storage.
 
-## Validation
+The application uses three collections:
 
-The API handles missing fields, invalid IDs, unavailable copies, missing records, and attempts to return an already returned book.
+- `books`
+- `members`
+- `borrowrecords`
+
+Mongoose schemas define the document structure and relationships between books, members and borrowing records.
+
+## API Testing
+
+All API endpoints were tested using **Postman**.
+
+## License
+
+This project is developed for learning and educational purposes.

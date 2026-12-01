@@ -1,5 +1,14 @@
+
 import express from "express";
-import libraryRoutes from "./routes/libraryRoutes.js";
+import dotenv from "dotenv";
+
+import connectDB from "./database/dbConfig.js";
+
+import bookRoutes from "./routes/bookRoutes.js";
+import memberRoutes from "./routes/memberRoutes.js";
+import borrowRoutes from "./routes/borrowRoutes.js";
+
+dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,8 +21,9 @@ app.get("/", (req, res) => {
     });
 });
 
-
-app.use("/api/library", libraryRoutes);
+app.use("/api/books", bookRoutes);
+app.use("/api/members", memberRoutes);
+app.use("/api/borrow", borrowRoutes);
 
 app.use((req, res) => {
     return res.status(404).json({
@@ -21,6 +31,12 @@ app.use((req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+};
+
+startServer();
